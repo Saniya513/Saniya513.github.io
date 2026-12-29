@@ -164,7 +164,7 @@ a { color: inherit; }
 .typed { font: 400 15px/1.4 var(--mono); color: var(--mist); min-height: 1.4em; }
 .typed::after { content: "▍"; color: var(--blush-2); animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-.status { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--mist); }
+@media (max-width: 520px) { .frame .viz { font-size: 10.5px; padding: 14px; } }
 .status i { width: 8px; height: 8px; border-radius: 50%; background: #5ee39a; box-shadow: 0 0 0 4px rgb(94 227 154 / .2); }
 
 /* ---------- section shared ---------- */
@@ -479,6 +479,10 @@ footer.fine { display: flex; justify-content: space-between; flex-wrap: wrap; ga
 @media (max-width: 980px) { .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 820px) { .proj.wide { grid-template-columns: 1fr; gap: 16px; } .cert-list { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .skills { grid-template-columns: 1fr; } .skill-group.span2 { grid-column: auto; } }
+/* ---------- v5: code-panel visuals for cards without screenshots ---------- */
+.frame .viz { aspect-ratio: 16 / 10; margin: 0; padding: 18px 20px; overflow: hidden; background: #1b1029; color: #f0abfc; font: 400 12.5px/1.6 var(--mono); white-space: pre; }
+.viz .k { color: #c4b5fd; } .viz .v { color: #fde68a; } .viz .c { color: #8b7aa8; }
+@media (max-width: 520px) { .frame .viz { font-size: 10.5px; padding: 14px; } }
 </style>
 </head>
 <body>
@@ -548,7 +552,7 @@ footer.fine { display: flex; justify-content: space-between; flex-wrap: wrap; ga
   <section class="band band-blush" id="work" aria-labelledby="work-h">
     <div class="wrap">
       <div class="work-head">
-        <p class="eyebrow">Industry &amp; academic projects</p>
+        <p class="eyebrow">Industry, personal &amp; academic projects</p>
         <h2 class="h2 reveal" id="work-h">Selected work</h2>
         <p class="lede">Full-stack apps, backend APIs, integrations, and tested systems.</p>
       </div>
@@ -556,10 +560,18 @@ footer.fine { display: flex; justify-content: space-between; flex-wrap: wrap; ga
       <div class="grid">
         <article class="proj">
           <figure class="frame">
-            <div class="frame-bar"><i></i><i></i><i></i><span>Conversation review · Gemini analysis</span></div>
-            <img src="shots/gs-review.jpg" alt="Guelph Solar AI Sales Assistant conversation review: call transcript with AI evidence highlights beside a Gemini-generated overview with conversation quality, customer readiness, and a narrative summary" loading="lazy">
+            <div class="frame-bar"><i></i><i></i><i></i><span>Sales call → Gemini 2.5 Flash → rep review</span></div>
+<pre class="viz" aria-label="Diagram of how a sales call moves through the app"><span class="c">// one sales call</span>
+<span class="k">1</span> Google Meet transcript / call recording
+<span class="k">2</span> Express API  →  PostgreSQL
+<span class="k">3</span> Gemini 2.5 Flash: summary + evidence lines
+<span class="k">4</span> Sales rep edits and <span class="v">approves</span>
+<span class="k">5</span> Make.com  →  HubSpot · Dropbox
+
+<span class="c">// nothing reaches customer history
+// until a person approves it</span></pre>
           </figure>
-          <div class="proj-head"><h3>Guelph Solar AI Sales Assistant</h3><span class="year">Jul – Sep 2026</span></div>
+          <div class="proj-head"><h3>Guelph Solar AI Sales Assistant</h3><span class="year">Jul – Dec 2026</span></div>
           <span class="role-line">AI Software Developer Intern · 2-person team</span>
           <dl class="pbr">
             <dt>Problem</dt><dd>Sales calls had to be transcribed, summarized, followed up, and logged by hand, with customer conversations, meetings, and files spread across tools.</dd>
@@ -568,6 +580,78 @@ footer.fine { display: flex; justify-content: space-between; flex-wrap: wrap; ga
           </dl>
           <div class="tags"><span>Next.js</span><span>TypeScript</span><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>Gemini 2.5 Flash</span><span>Make.com</span></div>
           <div class="card-links"><a href="#how-gs">How I built it ↓</a><a href="https://guelph-solar-ai.vercel.app/" target="_blank" rel="noopener" title="Approved staff sign in with Google">Live site (staff login) ↗</a></div>
+        </article>
+
+        <article class="proj">
+          <figure class="frame">
+            <div class="frame-bar"><i></i><i></i><i></i><span>JobPilot · application board</span></div>
+            <img style="object-position:left top" src="shots/jobpilot.jpg" alt="JobPilot Kanban board with job applications in Saved, Applied, Screening, Interviewing and Offer columns" loading="lazy">
+          </figure>
+          <div class="proj-head"><h3>JobPilot</h3><span class="year">Dec 2026</span></div>
+          <span class="role-line">AI job search assistant · C# / .NET</span>
+          <dl class="pbr">
+            <dt>Problem</dt><dd>Job hunting means keeping track of many applications, stages, and follow-ups.</dd>
+            <dt>Built</dt><dd>An ASP.NET Core REST API with a drag-and-drop Kanban board: import a job from its link, track stages and follow-ups, score a resume against the posting, and draft a cover letter with the Claude API.</dd>
+            <dt>Result</dt><dd>JWT sign-in with refresh tokens, a daily AI limit per user with a keyword fallback, SQLite or PostgreSQL, and xUnit tests in GitHub Actions.</dd>
+          </dl>
+          <div class="tags"><span>C#</span><span>.NET 8</span><span>ASP.NET Core</span><span>EF Core</span><span>PostgreSQL</span><span>Claude API</span><span>xUnit</span><span>Docker</span></div>
+          <div class="card-links"><a href="https://github.com/Saniya513/JobPilot" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </article>
+
+        <article class="proj">
+          <figure class="frame">
+            <div class="frame-bar"><i></i><i></i><i></i><span>Money Transfer · admin review queue</span></div>
+            <img src="shots/money-transfer.jpg" alt="Money Transfer Service admin review queue listing transfers held by fraud rules, with approve and reject buttons" loading="lazy">
+          </figure>
+          <div class="proj-head"><h3>Money Transfer Service</h3><span class="year">Dec 2026</span></div>
+          <span class="role-line">Bank-style payments app · C# / .NET + React</span>
+          <dl class="pbr">
+            <dt>Problem</dt><dd>A payment must fully complete or not happen at all, must never charge twice on a retry, and must leave an audit trail.</dd>
+            <dt>Built</dt><dd>An ASP.NET Core API and React app for accounts and transfers, using database transactions, row locks in a fixed order, and idempotency keys, plus an admin queue to approve or reject held transfers.</dd>
+            <dt>Result</dt><dd>A test fires the same transfer 10 times at once and checks that money moves exactly once.</dd>
+          </dl>
+          <div class="tags"><span>C#</span><span>.NET 10</span><span>ASP.NET Core</span><span>EF Core</span><span>PostgreSQL</span><span>React 19</span><span>TypeScript</span><span>xUnit</span></div>
+          <div class="card-links"><a href="https://github.com/Saniya513/money-transfer-service" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </article>
+
+        <article class="proj">
+          <figure class="frame">
+            <div class="frame-bar"><i></i><i></i><i></i><span>POST /api/v1/fraud-checks</span></div>
+<pre class="viz" aria-label="Example fraud check response: decision Hold, risk score 55, with two reasons">{
+  <span class="k">"decision"</span>: <span class="v">"Hold"</span>,
+  <span class="k">"riskScore"</span>: <span class="v">55</span>,
+  <span class="k">"reasons"</span>: [
+    { <span class="k">"code"</span>: <span class="v">"BIG_FIRST_PAYMENT"</span> },
+    { <span class="k">"code"</span>: <span class="v">"NEW_ACCOUNT_BIG_SEND"</span> }
+  ],
+  <span class="k">"ruleSetVersion"</span>: <span class="v">"2027.1"</span>
+}</pre>
+          </figure>
+          <div class="proj-head"><h3>Fraud Alert Service</h3><span class="year">Dec 2026</span></div>
+          <span class="role-line">Fraud-check microservice · Java / Spring Boot</span>
+          <dl class="pbr">
+            <dt>Problem</dt><dd>Every transfer in the Money Transfer Service needs a fast fraud check before any money moves.</dd>
+            <dt>Built</dt><dd>A Spring Boot API that runs six rules and answers Allow, Hold, or Reject with a risk score and reasons. It has its own database and API-key security, and the C# app falls back to its own rules if it is slow or down.</dd>
+            <dt>Result</dt><dd>Two services in two languages that share only one JSON contract, checked by a contract test.</dd>
+          </dl>
+          <div class="tags"><span>Java</span><span>Spring Boot</span><span>Spring Security</span><span>JPA</span><span>PostgreSQL</span><span>Flyway</span><span>JUnit 5</span><span>Testcontainers</span></div>
+          <div class="card-links"><a href="https://github.com/Saniya513/fraud-alert-service" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </article>
+
+        <article class="proj">
+          <figure class="frame">
+            <div class="frame-bar"><i></i><i></i><i></i><span>AI Store Analyst · ask in plain English</span></div>
+            <img src="shots/ai-store-analyst.jpg" alt="AI Store Analyst chat answering a question about daily orders in November with a line chart showing the Black Friday spike" loading="lazy">
+          </figure>
+          <div class="proj-head"><h3>AI Store Analyst</h3><span class="year">Dec 2026</span></div>
+          <span class="role-line">AI agent for store data · Python</span>
+          <dl class="pbr">
+            <dt>Problem</dt><dd>Store staff want answers from their sales data and policies without writing SQL.</dd>
+            <dt>Built</dt><dd>A FastAPI agent on a Hugging Face model that writes SQL, checks it before it runs on a read-only user, draws charts from real results, and answers policy questions with RAG (pgvector plus full-text search).</dd>
+            <dt>Result</dt><dd>143 automated tests and a 60-question accuracy check, run in GitHub Actions on every push.</dd>
+          </dl>
+          <div class="tags"><span>Python</span><span>FastAPI</span><span>Hugging Face</span><span>PostgreSQL</span><span>pgvector</span><span>RAG</span><span>pytest</span><span>Docker</span></div>
+          <div class="card-links"><a href="https://github.com/Saniya513/ai-store-analyst" target="_blank" rel="noopener">GitHub ↗</a></div>
         </article>
 
         <article class="proj">
@@ -620,26 +704,6 @@ footer.fine { display: flex; justify-content: space-between; flex-wrap: wrap; ga
           <div class="tags"><span>Oracle SQL</span><span>Database design</span><span>Normalization</span></div>
           <div class="card-links"><span class="note">Academic project · no public repository</span></div>
         </article>
-        <article class="proj wide">
-          <figure class="frame plan">
-            <div class="frame-bar"><i></i><i></i><i></i><span>JobPilot · features</span></div>
-            <ul class="plan-list">
-              <li>Track applications, stages, and follow-ups through a REST API</li>
-              <li>Store applications with Entity Framework Core and SQLite</li>
-              <li>AI features to match a resume against job postings</li>
-            </ul>
-          </figure>
-          <div class="wide-copy">
-            <span class="building"><i></i>Expected Nov 2026</span>
-            <div class="proj-head"><h3>JobPilot</h3><span class="year">Nov 2026</span></div>
-            <span class="role-line">AI job search assistant · C# / .NET</span>
-            <dl class="pbr">
-              <dt>Problem</dt><dd>Job hunting means keeping track of many applications, stages, and follow-ups.</dd>
-              <dt>Building</dt><dd>An ASP.NET Core app for tracking applications, with AI features for matching. The repo will be linked here once it is public.</dd>
-            </dl>
-            <div class="tags"><span>C#</span><span>ASP.NET Core</span><span>EF Core</span><span>SQLite</span></div>
-          </div>
-        </article>
       </div>
 
       <section class="how" id="how-gs" aria-labelledby="how-gs-h">
@@ -660,11 +724,6 @@ footer.fine { display: flex; justify-content: space-between; flex-wrap: wrap; ga
           <span class="sync-label">Also built</span>
           <span class="chip">Coaching &amp; call-quality metrics</span><span class="chip">Follow-up emails</span><span class="chip">AI proposal generation</span><span class="chip">Timesheets</span><span class="chip">Installer onboarding assistant</span>
         </div>
-        <div class="gallery">
-          <figure><a href="shots/gs-dashboard.jpg" target="_blank" rel="noopener"><img src="shots/gs-dashboard.jpg" alt="Home dashboard with calls needing review, open action items, today's priorities, and a weekly coaching insight" loading="lazy"></a><figcaption>Home dashboard: what needs review today</figcaption></figure>
-          <figure><a href="shots/gs-review.jpg" target="_blank" rel="noopener"><img src="shots/gs-review.jpg" alt="Conversation review with transcript, AI evidence highlights, and Gemini-generated summary" loading="lazy"></a><figcaption>Conversation review with AI evidence</figcaption></figure>
-          <figure><a href="shots/gs-quality.jpg" target="_blank" rel="noopener"><img src="shots/gs-quality.jpg" alt="Conversation quality tab with talk-to-listen ratio, response latency, and interruptions" loading="lazy"></a><figcaption>Conversation quality: talk-to-listen ratio, latency</figcaption></figure>
-        </div>
       </section>
     </div>
   </section>
@@ -677,7 +736,7 @@ footer.fine { display: flex; justify-content: space-between; flex-wrap: wrap; ga
         <div class="about-copy">
           <h2 class="h2" id="about-h">About me</h2>
           <span class="pill">✦ Software Engineer · Toronto, ON</span>
-          <p>I'm <strong>Saniyabanu Ansari</strong>, a Software Engineering Technician graduate based in Toronto. I've built web applications, backend services, database-driven systems, and third-party integrations through my internship at Guelph Solar and my academic projects.</p>
+          <p>I'm <strong>Saniyabanu Ansari</strong>, a Software Engineering Technician graduate based in Toronto. I've built web applications, backend services, database-driven systems, and third-party integrations through my internship at Guelph Solar and my personal and academic projects.</p>
           <p>I enjoy solving practical problems, learning new technologies, and building applications that are useful, reliable, and easy to use.</p>
           <ul class="focus">
             <li>Full-stack apps with React, Next.js, TypeScript, Node.js, and C#/.NET</li>
@@ -695,7 +754,7 @@ footer.fine { display: flex; justify-content: space-between; flex-wrap: wrap; ga
 
       <div class="timeline">
         <div class="tl-row reveal">
-          <span class="tl-when">Jul – Sep 2026</span>
+          <span class="tl-when">Jul – Dec 2026</span>
           <div>
             <h3>AI Software Developer Intern · <a href="https://guelph-solar-ai.vercel.app/" target="_blank" rel="noopener">Guelph Solar</a></h3>
             <ul class="tl-sub">
@@ -741,12 +800,12 @@ footer.fine { display: flex; justify-content: space-between; flex-wrap: wrap; ga
           <div class="cert">
             <span class="cert-org">freeCodeCamp &amp; Microsoft</span>
             <span class="cert-name">Foundational C# with Microsoft</span>
-            <span class="cert-status">In progress · expected Nov 2026</span>
+            <span class="cert-status">In progress</span>
           </div>
           <div class="cert">
             <span class="cert-org">Microsoft Applied Skills</span>
             <span class="cert-name">Develop a Generative AI Chat App Using the Microsoft Foundry SDK</span>
-            <span class="cert-status">In progress · expected Nov 2026</span>
+            <span class="cert-status">In progress</span>
           </div>
         </div>
       </div>

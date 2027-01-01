@@ -325,6 +325,10 @@ footer.fine { display: flex; justify-content: space-between; flex-wrap: wrap; ga
 .card-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .card-links a { font: 600 12px/1 var(--mono); padding: 8px 12px; border-radius: 999px; background: var(--ink); color: var(--paper); text-decoration: none; }
 .card-links a:hover { background: var(--orchid); }
+.stack { margin: -4px 0 12px; font: 400 12px/1.5 var(--mono); color: var(--muted-ink); }
+.stack summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.stack p { margin: 6px 0 0; }
+.demo-note { font: 400 13px/1.4 var(--mono); color: var(--muted-ink); margin: 10px auto 0; max-width: 56ch; }
 .card-links .note { font: 400 12px/1.3 var(--mono); color: var(--muted-ink); padding: 8px 0; }
 .card:hover .shot { transform: translateY(-6px) rotate(-1deg); }
 .role-line { font: 600 12px/1.3 var(--mono); color: var(--orchid); letter-spacing: .04em; }
@@ -555,6 +559,7 @@ footer.fine { display: flex; justify-content: space-between; flex-wrap: wrap; ga
         <p class="eyebrow">Industry, personal &amp; academic projects</p>
         <h2 class="h2 reveal" id="work-h">Selected work</h2>
         <p class="lede">Full-stack apps, backend APIs, integrations, and tested systems.</p>
+        <p class="demo-note">Free hosting: the first load can take about a minute. All data is made up.</p>
       </div>
 
       <div class="grid">
@@ -590,12 +595,13 @@ footer.fine { display: flex; justify-content: space-between; flex-wrap: wrap; ga
           <div class="proj-head"><h3>JobPilot</h3><span class="year">Dec 2026</span></div>
           <span class="role-line">AI job search assistant · C# / .NET</span>
           <dl class="pbr">
-            <dt>Problem</dt><dd>Job hunting means keeping track of many applications, stages, and follow-ups.</dd>
-            <dt>Built</dt><dd>An ASP.NET Core REST API with a drag-and-drop Kanban board: import a job from its link, track stages and follow-ups, score a resume against the posting, and draft a cover letter with the Claude API.</dd>
+            <dt>Problem</dt><dd>Job seekers lose track of applications and don't know how well their resume fits.</dd>
+            <dt>Built</dt><dd>A board to track applications, AI resume matching and AI cover letters, with a non-AI backup when the AI is busy.</dd>
             <dt>Result</dt><dd>JWT sign-in with refresh tokens, a daily AI limit per user with a keyword fallback, SQLite or PostgreSQL, and xUnit tests in GitHub Actions.</dd>
           </dl>
-          <div class="tags"><span>C#</span><span>.NET 8</span><span>ASP.NET Core</span><span>EF Core</span><span>PostgreSQL</span><span>Claude API</span><span>xUnit</span><span>Docker</span></div>
-          <div class="card-links"><a href="https://github.com/Saniya513/JobPilot" target="_blank" rel="noopener">GitHub ↗</a></div>
+          <div class="tags"><span>C#</span><span>ASP.NET Core</span><span>EF Core</span><span>PostgreSQL</span><span>JavaScript</span><span>xUnit</span><span>Docker</span></div>
+          <details class="stack"><summary>Full tech list</summary><p>C#, ASP.NET Core (.NET 8), Entity Framework Core, PostgreSQL, SQLite, JWT login, JavaScript, HTML/CSS, Ollama (local AI), OpenRouter (online AI), Swagger, xUnit, Docker, GitHub Actions, Render, Neon</p></details>
+          <div class="card-links"><a href="https://jobpilot-u2h9.onrender.com" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/Saniya513/JobPilot" target="_blank" rel="noopener">GitHub ↗</a></div>
         </article>
 
         <article class="proj">
@@ -606,12 +612,13 @@ footer.fine { display: flex; justify-content: space-between; flex-wrap: wrap; ga
           <div class="proj-head"><h3>Money Transfer Service</h3><span class="year">Dec 2026</span></div>
           <span class="role-line">Bank-style payments app · C# / .NET + React</span>
           <dl class="pbr">
-            <dt>Problem</dt><dd>A payment must fully complete or not happen at all, must never charge twice on a retry, and must leave an audit trail.</dd>
-            <dt>Built</dt><dd>An ASP.NET Core API and React app for accounts and transfers, using database transactions, row locks in a fixed order, and idempotency keys, plus an admin queue to approve or reject held transfers.</dd>
+            <dt>Problem</dt><dd>Moving money must never lose or double a payment.</dd>
+            <dt>Built</dt><dd>Accounts, transfers, held payments, admin review and an audit log.</dd>
             <dt>Result</dt><dd>A test fires the same transfer 10 times at once and checks that money moves exactly once.</dd>
           </dl>
-          <div class="tags"><span>C#</span><span>.NET 10</span><span>ASP.NET Core</span><span>EF Core</span><span>PostgreSQL</span><span>React 19</span><span>TypeScript</span><span>xUnit</span></div>
-          <div class="card-links"><a href="https://github.com/Saniya513/money-transfer-service" target="_blank" rel="noopener">GitHub ↗</a></div>
+          <div class="tags"><span>C#</span><span>.NET 10</span><span>React</span><span>TypeScript</span><span>PostgreSQL</span><span>xUnit</span><span>Docker</span></div>
+          <details class="stack"><summary>Full tech list</summary><p>C#, ASP.NET Core (.NET 10), Entity Framework Core, PostgreSQL, React, TypeScript, Vite, JWT login, Swagger, xUnit, Docker, GitHub Actions, Render, Neon</p></details>
+          <div class="card-links"><a href="https://money-transfer-service-krca.onrender.com" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/Saniya513/money-transfer-service" target="_blank" rel="noopener">GitHub ↗</a></div>
         </article>
 
         <article class="proj">
@@ -630,12 +637,13 @@ footer.fine { display: flex; justify-content: space-between; flex-wrap: wrap; ga
           <div class="proj-head"><h3>Fraud Alert Service</h3><span class="year">Dec 2026</span></div>
           <span class="role-line">Fraud-check microservice · Java / Spring Boot</span>
           <dl class="pbr">
-            <dt>Problem</dt><dd>Every transfer in the Money Transfer Service needs a fast fraud check before any money moves.</dd>
-            <dt>Built</dt><dd>A Spring Boot API that runs six rules and answers Allow, Hold, or Reject with a risk score and reasons. It has its own database and API-key security, and the C# app falls back to its own rules if it is slow or down.</dd>
+            <dt>Problem</dt><dd>Risky transfers should be checked before the money moves.</dd>
+            <dt>Built</dt><dd>A REST API that scores transfers and answers allow, hold or reject. Money Transfer calls it for every transfer.</dd>
             <dt>Result</dt><dd>Two services in two languages that share only one JSON contract, checked by a contract test.</dd>
           </dl>
-          <div class="tags"><span>Java</span><span>Spring Boot</span><span>Spring Security</span><span>JPA</span><span>PostgreSQL</span><span>Flyway</span><span>JUnit 5</span><span>Testcontainers</span></div>
-          <div class="card-links"><a href="https://github.com/Saniya513/fraud-alert-service" target="_blank" rel="noopener">GitHub ↗</a></div>
+          <div class="tags"><span>Java</span><span>Spring Boot</span><span>PostgreSQL</span><span>Flyway</span><span>JUnit</span><span>Testcontainers</span><span>Docker</span></div>
+          <details class="stack"><summary>Full tech list</summary><p>Java, Spring Boot, Spring Security (API key), Spring Data JPA, PostgreSQL, Flyway, Swagger/OpenAPI, JUnit, Testcontainers, Docker, GitHub Actions, Render, Neon</p></details>
+          <div class="card-links"><a href="https://fraud-alert-service.onrender.com/swagger-ui.html" target="_blank" rel="noopener">Live demo (API docs) ↗</a><a href="https://github.com/Saniya513/fraud-alert-service" target="_blank" rel="noopener">GitHub ↗</a></div>
         </article>
 
         <article class="proj">
@@ -646,12 +654,13 @@ footer.fine { display: flex; justify-content: space-between; flex-wrap: wrap; ga
           <div class="proj-head"><h3>AI Store Analyst</h3><span class="year">Dec 2026</span></div>
           <span class="role-line">AI agent for store data · Python</span>
           <dl class="pbr">
-            <dt>Problem</dt><dd>Store staff want answers from their sales data and policies without writing SQL.</dd>
-            <dt>Built</dt><dd>A FastAPI agent on a Hugging Face model that writes SQL, checks it before it runs on a read-only user, draws charts from real results, and answers policy questions with RAG (pgvector plus full-text search).</dd>
-            <dt>Result</dt><dd>143 automated tests and a 60-question accuracy check, run in GitHub Actions on every push.</dd>
+            <dt>Problem</dt><dd>People who don't know SQL can't get answers from their data.</dd>
+            <dt>Built</dt><dd>Ask a question in plain English; the AI writes the SQL, safety checks allow only read-only queries, and it answers with data and charts.</dd>
+            <dt>Result</dt><dd>47 of 60 on my own test set, using a small local model.</dd>
           </dl>
-          <div class="tags"><span>Python</span><span>FastAPI</span><span>Hugging Face</span><span>PostgreSQL</span><span>pgvector</span><span>RAG</span><span>pytest</span><span>Docker</span></div>
-          <div class="card-links"><a href="https://github.com/Saniya513/ai-store-analyst" target="_blank" rel="noopener">GitHub ↗</a></div>
+          <div class="tags"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>pgvector</span><span>RAG</span><span>pytest</span><span>Docker</span></div>
+          <details class="stack"><summary>Full tech list</summary><p>Python, FastAPI, SQLAlchemy, PostgreSQL, pgvector, RAG (document search), AI tool calling, sqlglot (SQL safety checks), JWT login, Plotly charts, Ollama, OpenRouter, pytest, Docker, GitHub Actions, Render, Neon</p></details>
+          <div class="card-links"><a href="https://ai-store-analyst.onrender.com" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/Saniya513/ai-store-analyst" target="_blank" rel="noopener">GitHub ↗</a><span class="note">Demo login: demo / demo1234</span></div>
         </article>
 
         <article class="proj">

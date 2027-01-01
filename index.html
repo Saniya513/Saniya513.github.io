@@ -437,7 +437,7 @@ footer.fine { display: flex; justify-content: space-between; flex-wrap: wrap; ga
 .top-skills h3 { font: 600 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--blush-2); margin-bottom: 14px; }
 .top-skills ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .top-skills li { font-family: var(--display); font-weight: 700; font-size: 18px; padding: 10px 18px; border-radius: 999px; background: var(--blush); color: var(--ink); }
-.stack-row + .skills { margin-top: 40px; }
+.stack-grid + .skills { margin-top: 24px; }
 @media (max-width: 820px) {
   .r3, .r4 { display: none; }
   .lanyard-wrap { height: 600px; transform: scale(.72); transform-origin: 50% 0; margin-bottom: -168px; }
@@ -523,32 +523,8 @@ footer.fine { display: flex; justify-content: space-between; flex-wrap: wrap; ga
   .portrait { max-width: 200px; }
 }
 
-.stack-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 56px; align-items: center; }
-.stack-copy p { margin: 0; max-width: 46ch; font-size: 18px; line-height: 1.6; color: var(--mist); }
-.stack-copy strong { color: var(--paper); font-weight: 600; }
-.orbit { position: relative; width: 420px; aspect-ratio: 1; }
-.ring { position: absolute; border-radius: 50%; border: 1px dashed rgb(233 195 223 / .28); animation: orbit-spin var(--dur) linear infinite; }
-.r-out { inset: 0; --r: 210px; --dur: 70s; }
-.r-in { inset: 80px; --r: 130px; --dur: 45s; animation-direction: reverse; }
-.ic { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; display: grid; place-items: center; border-radius: 50%; background: var(--paper); box-shadow: 0 8px 20px rgb(0 0 0 / .3);
-  transform: rotate(calc(var(--i) * 360deg / var(--n))) translate(var(--r)) rotate(calc(var(--i) * -360deg / var(--n))); }
-.ic img { width: 30px; height: 30px; animation: orbit-spin var(--dur) linear infinite reverse; }
-.r-in .ic img { animation-direction: normal; }
-.orbit:hover .ring, .orbit:hover .ic img { animation-play-state: paused; }
-.orbit-core { position: absolute; inset: 148px; border-radius: 50%; background: var(--blush); color: var(--ink); display: grid; place-content: center; text-align: center; gap: 4px; box-shadow: 0 0 0 10px rgb(243 217 236 / .12); }
-.orbit-core b { font: 800 17px/1.1 var(--display); }
-.orbit-core span { font: 500 9.5px/1.2 var(--mono); color: var(--muted-ink); }
-@keyframes orbit-spin { to { rotate: 360deg; } }
 .skill-group li { display: inline-flex; align-items: center; gap: 7px; }
 .skill-group li img { width: 16px; height: 16px; background: #fff; border-radius: 4px; padding: 2px; box-sizing: content-box; }
-@media (prefers-reduced-motion: reduce) { .ring, .ic img { animation: none; } }
-@media (max-width: 820px) {
-  .stack-row { grid-template-columns: 1fr; gap: 28px; justify-items: center; }
-  .orbit { width: 320px; }
-  .r-out { --r: 160px; } .r-in { inset: 62px; --r: 98px; } .orbit-core { inset: 118px; }
-  .ic { width: 42px; height: 42px; margin: -21px 0 0 -21px; } .ic img { width: 24px; height: 24px; }
-  .orbit-core b { font-size: 14px; } .orbit-core span { display: none; }
-}
 
 .band { padding-block: 64px; }
 .hero { padding-block: 12px 48px; }
@@ -566,12 +542,24 @@ footer.fine { display: flex; justify-content: space-between; flex-wrap: wrap; ga
 .contact { padding-block: 64px 28px; }
 footer.fine { margin-top: 48px; }
 @media (max-width: 480px) { .band { padding-block: 48px; } }
+
+.reveal, .blur-in { animation: none !important; }
+.pendulum { transform: none !important; }
+.badge-top { justify-content: flex-start; }
+.hero-badge .lanyard-wrap { height: 500px; }
+.frame-bar span { margin-left: 0; }
+.stack-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.tech { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--plum-2); color: var(--paper); font-size: 14px; font-weight: 500; }
+.tech img { width: 28px; height: 28px; padding: 4px; border-radius: 8px; background: #fff; flex: none; }
+@media (max-width: 980px) { .stack-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 820px) { .hero-badge { height: 380px; } }
 </style>
 </head>
 <body>
 <header class="nav wrap">
   <div class="nav-pill">
-    <a class="logo" href="#top">Saniya<sup>°</sup></a>
+    <a class="logo" href="#top">Saniya</a>
     <nav class="nav-links" aria-label="Main">
       <a href="#experience">Experience</a>
       <a href="#work">Projects</a>
@@ -610,24 +598,21 @@ footer.fine { margin-top: 48px; }
           <div class="strap"></div>
           <div class="clip"></div>
           <article class="badge" id="badge" aria-label="ID badge for Saniyabanu Ansari, Software Engineer">
-            <div class="badge-top"><span>SWE</span><b>ACCESS: ALL REPOS</b></div>
+            <div class="badge-top"><span>Software Engineer</span></div>
             <div class="photo"><img src="saniya.jpg" alt="Saniyabanu Ansari" draggable="false"></div>
             <div class="badge-name">
               <h3>SANIYABANU<br>ANSARI</h3>
-              <span class="sig" aria-hidden="true">Saniya</span>
             </div>
-            <div class="badge-role">Software Engineer · Full-stack</div>
+            <div class="badge-role">Full-stack &amp; backend developer</div>
             <div class="badge-foot">
               <dl>
                 <dt>BASED</dt><dd>Toronto, ON</dd>
                 <dt>CLASS</dt><dd>Centennial '26</dd>
                 <dt>STACK</dt><dd>C# · Java · TS</dd>
               </dl>
-              <div class="barcode" aria-hidden="true"></div>
             </div>
           </article>
         </div>
-        <div class="hint">drag the badge ↔</div>
       </div>
       </div>
     </div>
@@ -710,7 +695,7 @@ footer.fine { margin-top: 48px; }
       <div class="grid">
         <article class="proj">
           <figure class="frame">
-            <div class="frame-bar"><i></i><i></i><i></i><span>JobPilot · application board</span><em class="live-dot">LIVE</em></div>
+            <div class="frame-bar"><span>JobPilot · application board</span><em class="live-dot">LIVE</em></div>
             <img style="object-position:left top" src="shots/jobpilot.jpg" alt="JobPilot Kanban board with job applications in Saved, Applied, Screening, Interviewing and Offer columns" loading="lazy">
           </figure>
           <div class="proj-head"><h3>JobPilot</h3><span class="year">Dec 2026</span></div>
@@ -727,7 +712,7 @@ footer.fine { margin-top: 48px; }
 
         <article class="proj">
           <figure class="frame">
-            <div class="frame-bar"><i></i><i></i><i></i><span>Money Transfer · admin review queue</span><em class="live-dot">LIVE</em></div>
+            <div class="frame-bar"><span>Money Transfer · admin review queue</span><em class="live-dot">LIVE</em></div>
             <img src="shots/money-transfer.jpg" alt="Money Transfer Service admin review queue listing transfers held by fraud rules, with approve and reject buttons" loading="lazy">
           </figure>
           <div class="proj-head"><h3>Money Transfer Service</h3><span class="year">Dec 2026</span></div>
@@ -744,7 +729,7 @@ footer.fine { margin-top: 48px; }
 
         <article class="proj">
           <figure class="frame">
-            <div class="frame-bar"><i></i><i></i><i></i><span>POST /api/v1/fraud-checks</span><em class="live-dot">LIVE</em></div>
+            <div class="frame-bar"><span>POST /api/v1/fraud-checks</span><em class="live-dot">LIVE</em></div>
 <pre class="viz" aria-label="Example fraud check response: decision Hold, risk score 55, with two reasons">{
   <span class="k">"decision"</span>: <span class="v">"Hold"</span>,
   <span class="k">"riskScore"</span>: <span class="v">55</span>,
@@ -769,7 +754,7 @@ footer.fine { margin-top: 48px; }
 
         <article class="proj">
           <figure class="frame">
-            <div class="frame-bar"><i></i><i></i><i></i><span>AI Store Analyst · ask in plain English</span><em class="live-dot">LIVE</em></div>
+            <div class="frame-bar"><span>AI Store Analyst · ask in plain English</span><em class="live-dot">LIVE</em></div>
             <img src="shots/ai-store-analyst.jpg" alt="AI Store Analyst chat answering a question about daily orders in November with a line chart showing the Black Friday spike" loading="lazy">
           </figure>
           <div class="proj-head"><h3>AI Store Analyst</h3><span class="year">Dec 2026</span></div>
@@ -790,7 +775,7 @@ footer.fine { margin-top: 48px; }
       <div class="grid grid-3">
         <article class="proj">
           <figure class="frame">
-            <div class="frame-bar"><i></i><i></i><i></i><span>campusrent-app.vercel.app</span><em class="live-dot">LIVE</em></div>
+            <div class="frame-bar"><span>campusrent-app.vercel.app</span><em class="live-dot">LIVE</em></div>
             <img style="object-position:left top" src="shots/campusrent.jpg" alt="CampusRent home page: Rent what you need. Share what you have." loading="lazy">
           </figure>
           <div class="proj-head"><h3>CampusRent</h3><span class="year">Team project</span></div>
@@ -809,7 +794,7 @@ footer.fine { margin-top: 48px; }
 
         <article class="proj">
           <figure class="frame">
-            <div class="frame-bar"><i></i><i></i><i></i><span>Raspberry Pi drone dashboard</span></div>
+            <div class="frame-bar"><span>Raspberry Pi drone dashboard</span></div>
             <img style="object-position:left top" src="shots/drone.jpg" alt="Drone dashboard with environmental monitoring, safety status, and drone state panels" loading="lazy">
           </figure>
           <div class="proj-head"><h3>Raspberry Pi Drone Flight Safety</h3><span class="year">Academic</span></div>
@@ -825,7 +810,7 @@ footer.fine { margin-top: 48px; }
 
         <article class="proj">
           <figure class="frame">
-            <div class="frame-bar"><i></i><i></i><i></i><span>OrderSync</span></div>
+            <div class="frame-bar"><span>OrderSync</span></div>
             <img src="shots/ordersync.jpg" alt="OrderSync home page: Welcome to OrderSync" loading="lazy">
           </figure>
           <div class="proj-head"><h3>OrderSync</h3><span class="year">Academic</span></div>
@@ -895,16 +880,7 @@ footer.fine { margin-top: 48px; }
       </div>
 
       <h3 class="sub-h light" id="skills">Skills</h3>
-      <div class="stack-row">
-        <div class="orbit" aria-label="My main technologies">
-          <div class="ring r-out" style="--n:12"><span class="ic" style="--i:0" title=".NET"><img src="icons/dotnetcore.svg" alt=".NET" width="30" height="30" loading="lazy"></span><span class="ic" style="--i:1" title="Spring Boot"><img src="icons/spring.svg" alt="Spring Boot" width="30" height="30" loading="lazy"></span><span class="ic" style="--i:2" title="FastAPI"><img src="icons/fastapi.svg" alt="FastAPI" width="30" height="30" loading="lazy"></span><span class="ic" style="--i:3" title="Node.js"><img src="icons/nodejs.svg" alt="Node.js" width="30" height="30" loading="lazy"></span><span class="ic" style="--i:4" title="Next.js"><img src="icons/nextjs.svg" alt="Next.js" width="30" height="30" loading="lazy"></span><span class="ic" style="--i:5" title="Docker"><img src="icons/docker.svg" alt="Docker" width="30" height="30" loading="lazy"></span><span class="ic" style="--i:6" title="GitHub Actions"><img src="icons/githubactions.svg" alt="GitHub Actions" width="30" height="30" loading="lazy"></span><span class="ic" style="--i:7" title="MongoDB"><img src="icons/mongodb.svg" alt="MongoDB" width="30" height="30" loading="lazy"></span><span class="ic" style="--i:8" title="JavaScript"><img src="icons/javascript.svg" alt="JavaScript" width="30" height="30" loading="lazy"></span><span class="ic" style="--i:9" title="Git"><img src="icons/git.svg" alt="Git" width="30" height="30" loading="lazy"></span><span class="ic" style="--i:10" title="Tailwind CSS"><img src="icons/tailwindcss.svg" alt="Tailwind CSS" width="30" height="30" loading="lazy"></span><span class="ic" style="--i:11" title="Express"><img src="icons/express.svg" alt="Express" width="30" height="30" loading="lazy"></span></div>
-          <div class="ring r-in" style="--n:6"><span class="ic" style="--i:0" title="C#"><img src="icons/csharp.svg" alt="C#" width="30" height="30" loading="lazy"></span><span class="ic" style="--i:1" title="Java"><img src="icons/java.svg" alt="Java" width="30" height="30" loading="lazy"></span><span class="ic" style="--i:2" title="Python"><img src="icons/python.svg" alt="Python" width="30" height="30" loading="lazy"></span><span class="ic" style="--i:3" title="TypeScript"><img src="icons/typescript.svg" alt="TypeScript" width="30" height="30" loading="lazy"></span><span class="ic" style="--i:4" title="React"><img src="icons/react.svg" alt="React" width="30" height="30" loading="lazy"></span><span class="ic" style="--i:5" title="PostgreSQL"><img src="icons/postgresql.svg" alt="PostgreSQL" width="30" height="30" loading="lazy"></span></div>
-          <div class="orbit-core"><b>My stack</b><span>C# · Java · Python · TS</span></div>
-        </div>
-        <div class="stack-copy">
-          <p>I work across the stack: <strong>C#/.NET, Java/Spring Boot and Python/FastAPI</strong> on the backend, <strong>React, Next.js and TypeScript</strong> on the frontend, <strong>PostgreSQL</strong> for data, and <strong>Docker and GitHub Actions</strong> to test and ship.</p>
-        </div>
-      </div>
+      <div class="stack-grid" aria-label="Main technologies"><div class="tech"><img src="icons/csharp.svg" alt="" width="32" height="32" loading="lazy"><span>C#</span></div><div class="tech"><img src="icons/dotnetcore.svg" alt="" width="32" height="32" loading="lazy"><span>.NET</span></div><div class="tech"><img src="icons/java.svg" alt="" width="32" height="32" loading="lazy"><span>Java</span></div><div class="tech"><img src="icons/spring.svg" alt="" width="32" height="32" loading="lazy"><span>Spring Boot</span></div><div class="tech"><img src="icons/python.svg" alt="" width="32" height="32" loading="lazy"><span>Python</span></div><div class="tech"><img src="icons/fastapi.svg" alt="" width="32" height="32" loading="lazy"><span>FastAPI</span></div><div class="tech"><img src="icons/typescript.svg" alt="" width="32" height="32" loading="lazy"><span>TypeScript</span></div><div class="tech"><img src="icons/javascript.svg" alt="" width="32" height="32" loading="lazy"><span>JavaScript</span></div><div class="tech"><img src="icons/react.svg" alt="" width="32" height="32" loading="lazy"><span>React</span></div><div class="tech"><img src="icons/nextjs.svg" alt="" width="32" height="32" loading="lazy"><span>Next.js</span></div><div class="tech"><img src="icons/nodejs.svg" alt="" width="32" height="32" loading="lazy"><span>Node.js</span></div><div class="tech"><img src="icons/express.svg" alt="" width="32" height="32" loading="lazy"><span>Express</span></div><div class="tech"><img src="icons/postgresql.svg" alt="" width="32" height="32" loading="lazy"><span>PostgreSQL</span></div><div class="tech"><img src="icons/mongodb.svg" alt="" width="32" height="32" loading="lazy"><span>MongoDB</span></div><div class="tech"><img src="icons/docker.svg" alt="" width="32" height="32" loading="lazy"><span>Docker</span></div><div class="tech"><img src="icons/githubactions.svg" alt="" width="32" height="32" loading="lazy"><span>GitHub Actions</span></div><div class="tech"><img src="icons/git.svg" alt="" width="32" height="32" loading="lazy"><span>Git</span></div><div class="tech"><img src="icons/tailwindcss.svg" alt="" width="32" height="32" loading="lazy"><span>Tailwind CSS</span></div></div>
       <div class="skills" aria-label="Technical skills">
         <div class="skill-group"><h3>Languages</h3><ul><li><img src="icons/java.svg" alt="" width="16" height="16" loading="lazy">Java</li><li><img src="icons/csharp.svg" alt="" width="16" height="16" loading="lazy">C#</li><li><img src="icons/python.svg" alt="" width="16" height="16" loading="lazy">Python</li><li><img src="icons/javascript.svg" alt="" width="16" height="16" loading="lazy">JavaScript</li><li><img src="icons/typescript.svg" alt="" width="16" height="16" loading="lazy">TypeScript</li><li>SQL</li><li>PL/SQL</li></ul></div>
         <div class="skill-group"><h3>Frontend</h3><ul><li><img src="icons/react.svg" alt="" width="16" height="16" loading="lazy">React</li><li><img src="icons/nextjs.svg" alt="" width="16" height="16" loading="lazy">Next.js</li><li><img src="icons/html5.svg" alt="" width="16" height="16" loading="lazy">HTML5</li><li><img src="icons/css3.svg" alt="" width="16" height="16" loading="lazy">CSS3</li><li><img src="icons/vitejs.svg" alt="" width="16" height="16" loading="lazy">Vite</li><li><img src="icons/tailwindcss.svg" alt="" width="16" height="16" loading="lazy">Tailwind CSS</li></ul></div>
@@ -939,49 +915,6 @@ footer.fine { margin-top: 48px; }
 
 <script>
 (() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const pend = document.getElementById('pendulum');
-  const badge = document.getElementById('badge');
-  badge.addEventListener('dragstart', e => e.preventDefault());
-  let angle = reduce ? 0 : 0.35, vel = 0, dragging = false, last = performance.now();
-  const g = 9, damp = 0.985;
-  const pivot = () => { const r = pend.getBoundingClientRect(); return { x: r.left, y: r.top }; };
-  function step(now) {
-    const dt = Math.min(0.033, (now - last) / 1000); last = now;
-    if (!dragging) {
-      vel += -g * Math.sin(angle) * dt;
-      vel *= Math.pow(damp, dt * 60);
-      angle += vel * dt;
-      if (!reduce && Math.abs(vel) < 0.01 && Math.abs(angle) < 0.01) vel += (Math.random() - 0.5) * 0.08;
-    }
-    pend.style.transform = `rotate(${angle}rad)`;
-    requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
-
-  let prevA = 0, prevT = 0;
-  badge.addEventListener('pointerdown', e => {
-    dragging = true; badge.setPointerCapture(e.pointerId);
-    prevA = angle; prevT = performance.now();
-  });
-  badge.addEventListener('pointermove', e => {
-    if (!dragging) return;
-    const p = pivot();
-    const a = Math.atan2(e.clientX - p.x, e.clientY - p.y);
-    const clamped = Math.max(-1.2, Math.min(1.2, -a));
-    const t = performance.now();
-    vel = (clamped - prevA) / Math.max(0.016, (t - prevT) / 1000);
-    prevA = clamped; prevT = t; angle = clamped;
-  });
-  const release = () => { dragging = false; vel = Math.max(-6, Math.min(6, vel)); };
-  badge.addEventListener('pointerup', release);
-  badge.addEventListener('pointercancel', release);
-  badge.tabIndex = 0;
-  badge.addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft') vel -= 1.5;
-    if (e.key === 'ArrowRight') vel += 1.5;
-  });
 
   const msg = document.getElementById('copy-msg');
   document.getElementById('copy').addEventListener('click', () => {
